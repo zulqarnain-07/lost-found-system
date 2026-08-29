@@ -1,0 +1,124 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--color-surface-alt, #f7faf8);
+    color: var(--color-text, #14181a);
+    margin: 0;
+    padding: 24px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-black, #14181a);
+}
+
+.page-subtitle {
+    max-width: 780px;
+    margin: 0 auto 20px;
+    color: var(--color-text-muted, #5c6b64);
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--color-text-muted, #5c6b64);
+    padding: 30px 10px;
+    font-size: 14px;
+}
+
+#matches {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.match-card {
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e2e8e4);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(20, 24, 26, 0.06);
+}
+
+.match-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--color-border, #e2e8e4);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.match-card-header h3 {
+    font-size: 15px;
+    color: var(--color-black, #14181a);
+    font-weight: 600;
+}
+
+.score-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.score-badge.score-high {
+    background: var(--color-green-pale, #eaf7ea);
+    color: var(--color-green-dark, #2e7d32);
+}
+
+.score-badge.score-medium {
+    background: #fdf3d9;
+    color: #8a6512;
+}
+
+.score-badge.score-low {
+    background: #f1f1f1;
+    color: #5c6b64;
+}
+
+.match-card-body {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.match-side {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border, #e2e8e4);
+    border-radius: 6px;
+}
+
+.match-side.lost {
+    background: #fafafa;
+}
+
+.match-side.found {
+    background: var(--color-green-pale, #eaf7ea);
+    border-color: var(--color-green-light, #8bd08e);
+}
+
+.match-side h4 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--color-black, #14181a);
+}
+
+.match-side p {
+    font-size: 13px;
+    margin: 3px 0;
+    color: var(--color-text-muted, #5c6b64);
+}
+
+@media (max-width: 640px) {
+    .match-card-body {
+        flex-direction: column;
+    }
+}

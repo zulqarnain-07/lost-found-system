@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Claims</title>
+    <link rel="stylesheet" href="/frontend/css/base.css">
+    <link rel="stylesheet" href="/frontend/css/nav.css">
+    <link rel="stylesheet" href="/frontend/css/claims.css">
+</head>
+<body>
+<script src="/frontend/js/nav.js"></script>
+
+<h1>My Claims</h1>
+
+<div id="claims"></div>
+
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+    alert("Please login first ❌");
+    window.location.href = "login.html";
+}
+
+function decodeUserId(t) {
+    try {
+        const payload = JSON.parse(atob(t.split(".")[1]));
+        return payload.userid;
+    } catch (e) {
+        return null;
+    }
+}
+
+const myUserId = decodeUserId(token);
+
+fetch("http://localhost:3000/claims/detailed")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("claims");
+        const mine = data.filter(claim => claim.userid === myUserId);
+
+        if (!mine.length) {
+            container.innerHTML = `<p class="empty-state">You haven't claimed any items yet. Browse <a href="found.html">Found Items</a> to submit a claim.</p>`;
+            return;
+        }
+
+        mine.forEach(claim => {
+            const div = document.createElement("div");
+            div.className = "claim-card status-" + (claim.status || "pending").toLowerCase();
+
+            div.innerHTML = `
+                <div class="claim-card-header">
+                    <h3>Claim #${claim.claimid}</h3>
+                    <span class="status-badge">${claim.status || "pending"}</span>
+                </div>
+                <p><b>Found Item:</b> ${claim.found_title || "N/A"}</p>
+                <p><b>Description:</b> ${claim.found_description || "N/A"}</p>
+                <p><b>Pickup Location:</b> ${claim.found_location || "N/A"}</p>
+                ${claim.lostid ? `<p><b>Linked Lost Item:</b> ${claim.lost_title || claim.lostid}</p>` : ""}
+            `;
+
+            container.appendChild(div);
+        });
+    })
+    .catch(err => {
+        console.log(err);
+        document.getElementById("claims").innerHTML = `<p class="empty-state">Could not load claims. Please try again later.</p>`;
+    });
+</script>
+
+</body>
+</html>

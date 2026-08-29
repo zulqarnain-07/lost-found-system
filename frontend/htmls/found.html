@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Found Items</title>
+    <link rel="stylesheet" href="/frontend/css/base.css">
+    <link rel="stylesheet" href="/frontend/css/nav.css">
+    <link rel="stylesheet" href="/frontend/css/found.css">
+</head>
+<body>
+<script src="/frontend/js/nav.js"></script>
+
+<h1>Found Items</h1>
+<p class="page-subtitle">Browse items reported found. If one of these is yours, submit a claim and the admin team will verify it.</p>
+
+<div id="found"></div>
+
+<script>
+const token = localStorage.getItem("token");
+
+function decodeUserId(t) {
+    try {
+        const payload = JSON.parse(atob(t.split(".")[1]));
+        return payload.userid;
+    } catch (e) {
+        return null;
+    }
+}
+
+fetch("http://localhost:3000/founditems/active")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("found");
+
+        if (!data.length) {
+            container.innerHTML = `<p class="empty-state">No found items reported yet.</p>`;
+            return;
+        }
+
+        data.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "found-card";
+
+            div.innerHTML = `
+                <h3>${item.title}</h3>
+                <p>Location: ${item.location}</p>
+                <p>Category: ${item.category}</p>
+                <div class="claim-action" id="claim-action-${item.foundid}">
+                    <button class="btn-claim" onclick="openClaimForm(${item.foundid})">Claim this item</button>
+                </div>
+                <div class="claim-form" id="claim-form-${item.foundid}" style="display:none;">
+                    <p class="claim-hint">Tell us why this item belongs to you. Our team will review it.</p>
+                    <textarea id="claim-note-${item.foundid}" placeholder="e.g. Black wallet with my ID card inside, lost near the library on Tuesday"></textarea>
+                    <div class="claim-form-buttons">
+                        <button class="btn-claim-submit" onclick="submitClaim(${item.foundid})">Submit Claim</button>
+                        <button class="btn-claim-cancel" onclick="closeClaimForm(${item.foundid})">Cancel</button>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(div);
+        });
+    })
+    .catch(err => console.log(err));
+
+function openClaimForm(foundid) {
+    if (!token) {
+        alert("Please login to claim an item ❌");
+        window.location.href = "login.html";
+        return;
+    }
+    document.getElementById(`claim-form-${foundid}`).style.display = "block";
+    document.getElementById(`claim-action-${foundid}`).style.display = "none";
+}
+
+function closeClaimForm(foundid) {
+    document.getElementById(`claim-form-${foundid}`).style.display = "none";
+    document.getElementById(`claim-action-${foundid}`).style.display = "block";
+}
+
+async function submitClaim(foundid) {
+    const userid = decodeUserId(token);
+
+    if (!userid) {
+        alert("Session expired, please login again ❌");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const data = {
+        foundid: foundid,
+        lostid: null,
+        userid: userid,
+        status: "pending"
+    };
+
+    try {
+        const res = await fetch("http://localhost:3000/claims", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": token
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!res.ok) {
+            const text = await res.text();
+            alert(text || "Could not submit claim ❌");
+            return;
+        }
+
+        alert("Claim submitted ✅ You can track it on the My Claims page.");
+        closeClaimForm(foundid);
+
+    } catch (err) {
+        console.log(err);
+        alert("Server error ❌");
+    }
+}
+</script>
+
+</body>
+</html>

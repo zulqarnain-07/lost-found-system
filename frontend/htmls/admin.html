@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/frontend/css/base.css">
+    <link rel="stylesheet" href="/frontend/css/admin.css">
+
+    
+</head>
+
+<body>
+
+<div class="layout">
+
+
+    <div class="sidebar">
+        <h2>ADMIN PANEL</h2>
+
+        <button onclick="showSection('dashboardSection')">Dashboard</button>
+        <button onclick="showSection('usersSection')">Users</button>
+        <button onclick="showSection('lostSection')">Lost Items</button>
+        <button onclick="showSection('foundSection')">Found Items</button>
+        <button onclick="showSection('matchesSection'); loadMatches();">Matches</button>
+        <button onclick="showSection('claimsSection'); loadClaims();">Claims</button>
+    </div>
+
+    <div class="main">
+        <!-- Dashboard -->
+        <div id="dashboardSection" class="section active">
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p id="userCount"></p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Lost Items</h3>
+                    <p id="lostCount"></p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Found Items</h3>
+                    <p id="foundCount"></p>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- USers -->
+        <div id="usersSection" class="section">
+             <div class="tabheading">
+
+                 <h1>Users</h1>
+                </div>
+            <div class="box card" id="users"></div>
+
+        </div>
+
+        <!-- Lost -->
+        <div id="lostSection" class="section">
+             <div class="tabheading">
+
+                 <h1>Lost Items</h1>
+                </div>
+
+            <h2>Active Lost Items</h2>
+            <div class="box" id="activelostItems"></div>
+
+           <div class="deletedsection">
+             <h2>Deleted Lost Items</h2>
+            <button class="action" onclick="showDeletedLostItems()">Show Deleted</button>
+        </div>
+        <div class="box" id="showdeletedlostitems"></div>
+
+        </div>
+
+        <!-- found -->
+        <div id="foundSection" class="section">
+            <div class="tabheading">
+                 <h1>Found Items</h1>
+
+            </div>
+           
+            <h2>Active Found Items</h2>
+            <div class="box" id="activefoundItems"></div>
+  <div class="deletedsection">
+
+      <h2>Deleted Found Items</h2>
+      <button class="action" onclick="showDeletedFoundItems()">Show Deleted</button>
+    </div>
+            <div class="box" id="showdeletedfounditems"></div>
+
+        </div>
+
+
+
+        <!-- Matches -->
+       <!-- Matches -->
+<div id="matchesSection" class="section">
+    <div class="tabheading">
+        <h1>Matches</h1>
+    </div>
+
+    <div class="box" id="matchesContainer"></div>
+</div>
+
+        <!-- Claims -->
+        <div id="claimsSection" class="section">
+            <div class="tabheading">
+                <h1>Claims</h1>
+            </div>
+
+            <div class="box" id="claimsContainer"></div>
+        </div>
+
+    </div>
+</div>
+
+<script src="/frontend/js/admin.js"></script>
+
+</body>
+</html>

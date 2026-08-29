@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches</title>
+    <link rel="stylesheet" href="/frontend/css/base.css">
+    <link rel="stylesheet" href="/frontend/css/nav.css">
+    <link rel="stylesheet" href="/frontend/css/matches.css">
+</head>
+<body>
+<script src="/frontend/js/nav.js"></script>
+
+<h1>Matches</h1>
+<p class="page-subtitle">Possible matches between lost and found reports, ranked by similarity score.</p>
+
+<div id="matches"></div>
+
+<script>
+function scoreClass(score) {
+    if (score >= 90) return "score-high";
+    if (score >= 80) return "score-medium";
+    return "score-low";
+}
+
+fetch("http://localhost:3000/matches")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("matches");
+
+        if (!data.length) {
+            container.innerHTML = `<p class="empty-state">No matches found yet. Check back after more items are reported.</p>`;
+            return;
+        }
+
+        data.forEach(match => {
+            const div = document.createElement("div");
+            div.className = "match-card";
+
+            div.innerHTML = `
+                <div class="match-card-header">
+                    <h3>Lost Item ID ${match.lostid} &harr; Found Item ID ${match.foundid}</h3>
+                    <span class="score-badge ${scoreClass(match.score)}">${match.score}% match</span>
+                </div>
+                <div class="match-card-body">
+                    <div class="match-side lost">
+                        <h4>Lost Item</h4>
+                        <p><b>Title:</b> ${match.lost_item}</p>
+                        <p><b>Description:</b> ${match.lost_description || "N/A"}</p>
+                        <p><b>Category:</b> ${match.lost_category || "N/A"}</p>
+                        <p><b>Color:</b> ${match.lost_color || "N/A"}</p>
+                        <p><b>Date Lost:</b> ${match.datelost || "N/A"}</p>
+                    </div>
+                    <div class="match-side found">
+                        <h4>Found Item</h4>
+                        <p><b>Title:</b> ${match.found_item}</p>
+                        <p><b>Description:</b> ${match.found_description || "N/A"}</p>
+                        <p><b>Category:</b> ${match.found_category || "N/A"}</p>
+                        <p><b>Color:</b> ${match.found_color || "N/A"}</p>
+                        <p><b>Date Found:</b> ${match.datefound || "N/A"}</p>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(div);
+        });
+    })
+    .catch(err => console.log(err));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost & Found Form</title>
+    <link rel="stylesheet" href="/frontend/css/base.css">
+    <link rel="stylesheet" href="/frontend/css/nav.css">
+    <link rel="stylesheet" href="/frontend/css/form.css">
+</head>
+
+<body>
+<script src="/frontend/js/nav.js"></script>
+<div class="formheading">
+    
+<h1>Lost & Found System</h1>
+
+</div>
+<div class="container">
+
+    <!-- LOST FORM -->
+    <div class="form-box">
+        <h2>Report Lost Item</h2>
+
+        <form id="lostForm">
+            <!-- <input type="number" id="lost_userid" placeholder="User ID" > -->
+            <input type="text" id="lost_title" placeholder="Title" >
+            <input type="text" id="lost_description" placeholder="Description">
+            <input type="text" id="lost_category" placeholder="Category">
+            <input type="text" id="lost_color" placeholder="Color">
+            <input type="text" id="lost_location" placeholder="Location">
+            <input type="date" id="lost_date">
+            <input type="hidden" id="lost_status" value="lost">
+
+            <button type="submit">Submit Lost Item</button>
+        </form>
+    </div>
+
+    <!-- FOUND FORM -->
+    <div class="form-box">
+        <h2>Report Found Item</h2>
+
+        <form id="foundForm">
+            <!-- <input type="number" id="found_userid" placeholder="User ID" > -->
+            <input type="text" id="found_title" placeholder="Title" >
+            <input type="text" id="found_description" placeholder="Description">
+            <input type="text" id="found_category" placeholder="Category">
+            <input type="text" id="found_color" placeholder="Color">
+            <input type="text" id="found_location" placeholder="Location">
+            <input type="date" id="found_date">
+            <input type="hidden" id="found_status" value="found">
+
+            <button type="submit">Submit Found Item</button>
+        </form>
+    </div>
+
+</div>
+
+<script src="/frontend/js/form.js"></script>
+</body>
+</html>
